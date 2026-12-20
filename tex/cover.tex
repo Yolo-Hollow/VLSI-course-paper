@@ -1,0 +1,39 @@
+% 仅在课程版本中改写封面和页眉，保留原模板类文件。
+\newcommand{\courseschool}{}
+\newcommand{\coursestudent}{}
+\newcommand{\courseid}{}
+\newcommand{\courseteacher}{}
+\newcommand{\coursedate}{二〇二六年十二月}
+\newcommand{\coverrow}[2]{\makebox[3.6cm][c]{\heiti#1}&\underline{\makebox[7.4cm][c]{\strut#2}}\\[13pt]}
+\makeatletter
+\renewcommand{\@abstracttitle}{\texorpdfstring{摘\quad 要}{摘要}}
+\renewcommand{\@thesistype}{\cname}
+\renewcommand{\makechinesecover}{%
+\thispagestyle{empty}
+\pdfbookmark[0]{VLSI课程论文}{front}
+\AddToShipoutPictureBG*{%
+\AtPageUpperLeft{\put(\LenToUnit{1.25cm},\LenToUnit{-11.36cm}){\includegraphics[width=18.5cm]{template_figures/front-cover.jpg}}}
+\AtPageUpperLeft{\put(\LenToUnit{16.66cm},\LenToUnit{-3.94cm}){\includegraphics[width=1.94cm]{template_figures/seu-color-logo.png}}}}
+\begin{center}
+\vspace*{7.9cm}
+{\fontsize{32bp}{39bp}\selectfont\heiti\bfseries \cname\par}
+\vspace{1.11cm}
+{\fontsize{23bp}{33bp}\selectfont\heiti 基于余数索引与接入路径匹配的\\ FPGA 引脚间最短路径延时估算\par}
+\vspace{1.4cm}
+{\sanhao
+\begin{tabular}{@{}c@{\hspace{1.1em}}c@{}}
+\coverrow{院\hfill 系}{\courseschool}
+\coverrow{姓\hfill 名}{\coursestudent}
+\coverrow{学\hfill 号}{\courseid}
+\coverrow{任\hfill 课\hfill 教\hfill 师}{\courseteacher}
+\end{tabular}\par}
+\vfill
+{\sihao\songti\coursedate\par}
+\vspace*{.6cm}
+\end{center}}
+\makeatother
+\fancypagestyle{seustyle}{\fancyhf{}
+\fancyhead[CO]{\xiaowuhao 东南大学\quad VLSI课程论文}
+\fancyhead[CE]{\xiaowuhao\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.4pt}}
+\pagestyle{seustyle}

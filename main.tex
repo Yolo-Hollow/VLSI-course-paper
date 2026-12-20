@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[AutoFakeBold,nocolorlinks]{seuthesix}
+\usepackage{booktabs,tabularx,float,placeins,etoolbox}
+\setmainfont{Times New Roman}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{16pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\ctexset{chapter/afterskip=18pt,section/beforeskip=12pt plus 1pt minus 2pt,section/afterskip=6pt,subsection/beforeskip=9pt,subsection/afterskip=4pt}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftchapnumwidth}{4.5em}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsecnumwidth}{2.8em}
+\renewcommand{\bibfont}{\linespread{1.11}\wuhao}
+\setlength{\bibsep}{2.5pt}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\newcommand{\cname}{VLSI课程论文}
+\newcommand{\ptitle}{基于余数索引与接入路径匹配的 FPGA 引脚间最短路径延时估算}
+\input{tex/cover}
+\input{tex/notation}
+\hypersetup{hidelinks,unicode=true,pdfkeywords={FPGA，布线延时估算，余数索引，接入路径匹配，最短路径},pdftitle={\ptitle},pdfauthor={},pdfsubject={东南大学 VLSI课程论文},bookmarksnumbered=true}
+\begin{document}
+\hypersetup{pageanchor=false}
+\makechinesecover
+\clearpage
+\hypersetup{pageanchor=true}
+\input{tex/abstract}
+\clearpage
+\pdfbookmark[0]{目录}{toc}
+{\linespread{1.03}\selectfont\tableofcontents\clearpage}
+\mainmatter
+\input{tex/01}
+\input{tex/02}
+\input{tex/03}
+\input{tex/04}
+\input{tex/05}
+\input{tex/06}
+\input{tex/07}
+\thesisbib{references}
+\end{document}

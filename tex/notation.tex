@@ -1,0 +1,16 @@
+\newcommand{\fig}[4]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{figure/fig#2.pdf}\caption{#3}\label{fig:#4}\end{figure}}
+\newcommand{\ftnote}[1]{\par\vspace{4pt}\begin{minipage}{.985\linewidth}\wuhao\raggedright #1\end{minipage}}
+\newcommand{\partitle}[1]{\par\noindent{\heiti #1}\quad}
+\renewcommand{\algorithmicrequire}{\textbf{输入}}
+\renewcommand{\algorithmicensure}{\textbf{输出}}
+\renewcommand{\algorithmicif}{\textbf{若}}
+\renewcommand{\algorithmicthen}{\textbf{则}}
+\renewcommand{\algorithmicelse}{\textbf{否则}}
+\renewcommand{\algorithmicfor}{\textbf{对}}
+\renewcommand{\algorithmicdo}{\textbf{执行}}
+\renewcommand{\algorithmicreturn}{\textbf{返回}}
+\renewcommand{\algorithmicend}{\textbf{结束}}
+\renewcommand{\algorithmicendif}{\textbf{结束判断}}
+\renewcommand{\algorithmicendfor}{\textbf{结束循环}}
+\newcommand{\algobox}[3]{\begin{algorithm}[H]\caption{#2}\label{alg:#1}
+{\linespread{1.02}\wuhao\begin{algorithmic}[1]\input{tex/#3}\end{algorithmic}}\end{algorithm}}

@@ -1,0 +1,63 @@
+\chapter{SRB 互联阵列与延时估算框架}\label{ch:graph}
+\section{SRB 实例、端口和延时估算请求}
+\subsection{互联交换块及其端口}
+赛题中的 FPGA 互联架构由互联交换块（SRB）连接而成。每个 SRB 实例（Inst）用名称和坐标标识，端口（Port）定义信号进出 SRB 的位置。SRB 内部走线通道称为 Arc，外部走线通道称为 Net。本文以赛题指南 V0.3 和赛题问答为术语依据，具体参数取自配套的五份 JSON 文件\cite{pango2026guide,pangoqa,pangosrb}。
+
+阵列的坐标原点位于左下角，$x$ 向右递增，$y$ 向上递增。\texttt{SRB\_Inst.json} 列出 $120\times550$ 坐标范围内的 60\,200 个 SRB 实例。实例与端口的组合称为引脚（pin）。例如，\texttt{SRB\_68\_245/A\_AY} 表示坐标 $(68,245)$ 处 SRB 的 \texttt{A\_AY} 端口。图~\ref{fig:motivation} 中向上平移三行改变了实例名称，端口名称保持不变。
+
+\texttt{SRB\_Port.json} 中每个 SRB 有 496 个端口，分为逻辑端口（LOGIC PORT）和互联端口（INTER PORT）。端口方向以 SRB 为参照。逻辑资源的输出连接 SRB 的逻辑输入端口，例如 \texttt{A\_AY}；逻辑资源的输入连接 SRB 的逻辑输出端口，例如 \texttt{A\_A4}。互联端口成对出现，\texttt{Z} 表示输出，\texttt{I} 表示输入，二者以同一总线位编号配对。
+
+\begin{table}[H]\centering
+\caption{单个 SRB 的端口方向与延时估算请求中的角色}\label{tab:ports}
+\wuhao\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrll@{}}\toprule
+端口类型 & SRB 方向 & 数量 & 端口示例 & 可用角色\\\midrule
+逻辑端口 & Input & 48 & \texttt{A\_AY} & 起始节点\\
+逻辑端口 & Output & 128 & \texttt{A\_A4} & 目标节点\\
+互联端口 & Output & 160 & \texttt{ZQE[1]} & 起始或目标节点\\
+互联端口 & Input & 160 & \texttt{IQE[1]} & 路径内部节点\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{请求端点与目标量}
+每条延时估算请求包含一个源引脚（From）和一个目标引脚（To），下文分别称为起始节点 $s$ 和目标节点 $t$。表~\ref{tab:ports} 列出起止引脚不同时的可用角色。互联输入端口 \texttt{I*} 不作为请求端点。起始节点有 $48+160=208$ 种端口角色，目标节点有 $128+160=288$ 种。具体引脚对还需满足可达性条件。
+
+令 $s=(x_s,y_s,p_s)$，其中 $p_s$ 为实例内的端口标识。将全部引脚及其有向连接表示为图 $G=(V,E)$。边 $e$ 的延时为 $w(e)\geq0$，$\Pi_G(s,t)$ 为起始节点到目标节点的全部合法走线路径。赛题所求的最短路径延时为
+\begin{equation}\label{eq:target}
+D^\star(s,t)=\min_{\pi\in\Pi_G(s,t)}\sum_{e\in\pi} w(e).
+\end{equation}
+式~\eqref{eq:target} 中最小化的是路径的累加延时。下文用 $D^\star$ 表示赛题的参考值（golden，即 \texttt{delay\_min}），用 $\widehat D$ 表示估算结果（\texttt{delay\_estimate}），单位为皮秒（ps）。
+
+\section{Arc、Net 与特殊区域的延时计算}
+\subsection{内部走线通道与外部走线通道}
+\texttt{SRB\_Arc.json} 给出 8\,192 条 SRB 内部 Arc 记录，每条记录由 \texttt{from}、\texttt{to} 和 \texttt{delay} 指定有向端口对及固定延时。不同实例复用同一组 Arc。\texttt{SRB\_Net.json} 给出 160 条 Net 定义，每条记录由 \texttt{from}、\texttt{to}、\texttt{delta x} 和 \texttt{delta y} 指定互联输出端口、配对的互联输入端口和相对坐标偏移。Net 自身的基础延时为零，跨越特殊区域时按规则累加额外延时。
+
+当 $s=t$ 时，估算器直接返回零。若 $s\ne t$ 且 $s$ 为 \texttt{Z*} 端口，则第一步必须沿对应的 Net 到达另一个 SRB 的 \texttt{I*} 端口。记实际落点为 $s'$，该步延时为 $f$。若 $s$ 为逻辑输入端口，取 $s'=s$、$f=0$。非短程查询从 $s'$ 开始估算后续延时，最终只加一次 $f$。若目标节点本身为 \texttt{Z*} 端口，路径到达该端口即终止。
+
+\subsection{行列 Gap 与块 Gap}
+\texttt{SRB\_Gap.json} 将特殊区域分为行列 Gap（Gap Line）和块 Gap（Gap Block）。本阵列有 5 条行 Gap、14 条列 Gap 和 7 个块 Gap。行列 Gap 不改变 SRB 坐标。行 Gap 位于 $y=\texttt{site}$ 上方，列 Gap 位于 $x=\texttt{site}$ 右方。Net 每次跨越相应边界时，增加该条记录的 \texttt{delay}。令 $H_x,H_y$ 分别为列 Gap 和行 Gap 的延时前缀和，定义
+\begin{equation}\label{eq:gap}
+ \Gamma(u,v)=|H_x(x_v)-H_x(x_u)|+|H_y(y_v)-H_y(y_u)|.
+\end{equation}
+
+块 Gap 取代矩形范围内的 SRB。其边界由 \texttt{left}、\texttt{right}、\texttt{lower} 和 \texttt{upper} 指定，包含两端坐标。若该方向可穿越块 Gap，块内位置不计入 Net 跨度，按实际落点连接，并对该次穿越增加相应方向的块 Gap 延时。若该方向不可穿越，仍按原坐标计数，标称偏移不变。若落点被块 Gap 占据或超出阵列边界，Net 断开。是否能连接应据此判定，不能仅凭几何线段与矩形相交就删除整条 Net。
+
+对每条有效 Net，将实际两端的 $\Gamma$ 与块 Gap 延时相加，即得该 Net 的延时。若路径折返，同一条 Gap Line 可能被多次跨越。按整条连接的端点只计算一次 $\Gamma(s',t)$ 会漏掉折返产生的额外延时。
+
+赛题校验文件的第一条路径从 \texttt{SRB\_18\_95/A\_FQ0} 到 \texttt{SRB\_38\_57/ZDN[7]}。沿 \texttt{Path} 列逐段累加，内部 Arc 延时之和为 886~ps。外部 Net 跨过第 19 列和第 33 列右侧的两条列 Gap，分别增加 78 和 9~ps。该路径没有穿越块 Gap，故总延时为 $886+78+9=973$~ps，与 \texttt{Min Delay} 一致\cite{pangoio}。
+
+\clearpage
+\section{最短路径搜索与可复用信息}
+本文使用 Dijkstra 算法求最短路径延时\cite{dijkstra1959note}，以循环桶维护非负整数距离\cite{dial1969shortest}。搜索以互联输出端口为状态，将一次 Net 跳转和落点处的一条 Arc 合为转移。固定起始节点时在原图上正向搜索，固定目标节点时反转边的方向并保留边权，一次搜索即可标注共享同一端点的多条请求。
+
+图~\ref{fig:motivation} 所示的两种位置具有相同的端口对与位移。仅依赖端口类型和有向位移的确定性模型对第 245、248 行必然返回相同估值 $z$。由三角不等式可得
+\begin{equation}\label{eq:bound}
+ \max\{|z-701|,|z-630|\}\geq\tfrac{1}{2}|701-630|=35.5~\mathrm{ps}.
+\end{equation}
+这一界限只约束上述两例中较大的绝对误差。即使加密位移采样，两个查询的索引仍然相同。端点到最近开放带的距离分别为五行和两行，提供了区分二者的位置信息。
+
+\fig{1}{2}{FPGA 引脚间最短路径延时估算框架与规则曲面复用}{framework}
+
+图~\ref{fig:framework}（a）中，完整图给出验证用的参考延时 $D^\star$，规则图生成局部表与延时曲面 $F$，约束图提供接入状态及代价。短程连接先查局部表。其余连接按图~\ref{fig:framework}（b）分解首跳后的位移，用余数选取曲面，用商确定坐标。几何筛选决定是否进一步计算接入路径代价。
+
+图~\ref{fig:framework}（c）中，绿色表示入口，紫色表示出口，蓝色中段复用曲面 $F$。矩阵颜色越深，联合代价越低。独立选择两端得到的 $1184$~ps 高于直穿的 $1086$~ps。联合选择 $(g_2,h_2)$ 后，绕行估值降至 $291+574+124=989$~ps，路径选择随之反转。

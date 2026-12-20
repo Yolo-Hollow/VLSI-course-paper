@@ -1,0 +1,21 @@
+\begin{abstract}{现场可编程门阵列；布线延时估算；余数索引；接入路径匹配；最短路径}
+在现场可编程门阵列（FPGA）上，将一对引脚同时平移，即使端口类型和相对位移都保持不变，最快路径也可能由穿越块 Gap（Gap Block）变为经开放带绕行。仅按端口和位移查表，无法区分这两种情况。本文研究固定互联交换块（SRB）阵列上的引脚间最短路径延时估算，重点考察如何复用规则阵列中的延时信息，同时保留足以判断路径切换的局部连通性。
+
+本文将规则区域的传播代价与块 Gap 附近的路径选择分开建模。给定端口对与方向象限，将水平、竖直位移分别除以对应的长线跨度，用余数选择延时曲面，用商确定曲面上的查询位置。对短程连接，利用局部路径表和两端的内部走线通道（Arc）检查修正估值。对分处块 Gap 两侧的连接，先比较直穿和绕行的几何代价，再按需对入口和出口进行联合匹配。候选状态由受约束最短路径提取。中段复用规则延时曲面，从而兼顾两端接入代价与互联线间的接续条件。
+
+在赛题给定的 Pango FPGA SRB 互联阵列上，三组测试数据共包含 344\,064 个不同的有序引脚对。三组数据的平均绝对误差介于 2.38 与 3.37~ps 之间。与关闭接入路径分支的同一估算器相比，启用该分支后，三个块 Gap 邻域子集的平均绝对误差分别下降 43.2\%、52.4\% 和 47.5\%。全部测试样本中，只有 6.00\% 显式扫描了接入候选。在另行构造的十亿对延时估算请求中，位于块 Gap 邻域且两端分处其两侧的请求占 25\%。计入模型初始化与文件读写后，单线程实现每秒处理约 190 万条查询。
+
+实验表明，保留少量物理接入状态有助于降低块 Gap 附近的估算误差。上述结果针对固定边权和孤立连接，尚未计入多线网竞争引起的绕行，也不能直接推断布局布线后的关键路径延时。
+\end{abstract}
+\clearpage
+\begin{englishabstract}{Field-programmable gate arrays, routing delay estimation, residue indexing, access-path matching, shortest paths}
+\begin{center}\bfseries\sihao Minimum Pin-to-Pin Delay Estimation in FPGAs Using\\ Residue-Indexed Surfaces and Access Paths\end{center}
+
+Moving both pins of a connection on a field-programmable gate array (FPGA) can change the fastest route across a Gap Block while preserving pin types and displacement. This paper estimates the minimum delay of an isolated connection on a directed routing graph with fixed edge weights.
+
+For a given port pair and quadrant, the estimator divides each displacement component by the corresponding long-wire span. The remainders select a delay surface and the quotients locate the query on it. A local path table and endpoint checks handle short connections. Near a Gap Block, the estimator compares a direct crossing with detours through adjacent open bands. It jointly selects entrance and exit wires from constrained shortest paths to account for their effect on the intervening route. The same regular surfaces estimate the middle segment of each detour.
+
+On three sets totaling 344\,064 distinct pin pairs on the Pango FPGA routing array, mean absolute error ranges from 2.38 to 3.37~ps. Enabling access-path evaluation reduces this error by 43.2\%, 52.4\%, and 47.5\% on the three subsets near Gap Blocks relative to the same estimator with that branch disabled. Explicit scans occur on 6.00\% of the labeled queries. On a separate billion-query workload with 25\% of requests spanning the region near Gap Blocks, the single-threaded implementation processes 1.90 million queries per second including model initialization and file input and output.
+
+The results characterize minimum delay on the given fabric. Predicting critical-path delay after routing would also require accounting for resource contention among nets.
+\end{englishabstract}

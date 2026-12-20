@@ -1,0 +1,47 @@
+# VLSI课程论文
+
+题目为《基于余数索引与接入路径匹配的 FPGA 引脚间最短路径延时估算》。该版本保留东南大学模板的 seuthesix.cls、seuthesix.cfg、seuthesix.bst 和校徽、校园底图，在 tex/cover.tex 中将封面与页眉调整为课程论文形式。原模板类文件中的其他封面选项没有调用。
+
+## 补充个人信息
+
+编辑 tex/cover.tex 顶部的四个命令即可填写院系、姓名、学号和任课教师。对应命令为 \courseschool、\coursestudent、\courseid 和 \courseteacher。当前四项为空。日期由 \coursedate 设置。
+
+## 编译
+
+将压缩包解压到本地，在 main.tex 所在目录依次执行以下命令。使用 Windows 字体与 XeLaTeX，文献由模板附带的 BibTeX 样式排版。
+
+~~~text
+xelatex main.tex
+bibtex main
+xelatex main.tex
+xelatex main.tex
+~~~
+
+- tex/abstract.tex 为中英文摘要。tex/01.tex 至 tex/07.tex 为七章正文。
+- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab5.tex 为实验表格，第二章的端口表和第五章的六行算例表直接写在 tex/05.tex 中。
+- figure/fig1.pdf 至 figure/fig8.pdf 为中文矢量图，references.bib 含 17 条参考文献。
+- 图表数据和算法取自已有 FPGA 项目与英文初稿，中文排版不需要运行估算程序。
+
+本稿保留了工具使用说明。个人信息、课程格式及披露要求可在提交前按实际情况核对。
+
+## 论文配置与实验日志对照
+
+为便于课程读者理解，正文按接入路径处理方式命名。原程序、日志和数据文件中的标识未改动。
+
+| 课程论文名称 | 原记录 | 含义 |
+| --- | --- | --- |
+| 无匹配版 | Fallback / fallback | 以精简匹配版为基础关闭接入路径估值分支，保留几何粗估和回退策略。 |
+| 精简匹配版 | G4 / g4 | 主配置，使用贪心筛选得到的候选掩码，双端匹配时每侧最多选 4 项。 |
+| 扩展匹配版 | E32 / e32 | 采用提前剪枝，每端最多保留 32 个候选。筛选、估价策略也有区别。 |
+
+项目记录中，G4 对应 R-g4、gw4 与 pol-g4 一组实验，g 前缀用于 greedy 筛选策略。E32 在 early_pilot.py 中基于 N32 模型启用提前剪枝，publish_offline.py 将其标为“32 个入口加提前剪枝”。这些代号是项目内部标签。数字表示上限，并不表示每次实际遍历的数量。精简匹配版的单端扫描预算与离线池容量不受双端每侧 4 项这一限制。
+
+对照无匹配版与精简匹配版可衡量接入路径分支的整体效果。比较精简匹配版与扩展匹配版只能观察两套完整配置的差异。公式中的回退代价下标 fallback 表示无可用接入记录时的处理分支。
+
+## 图 1.1
+
+正文使用 figure/fig1.pdf。Visio 源文件为 artwork/Fig1-1-Route-Choice-v2.vsdx，路径切换算例的数据见 artwork/Fig1-1-Crossover.csv。
+
+## 图 2.1
+
+正文使用 figure/fig2.pdf。可在 Visio 中编辑 artwork/Fig2-1-Framework-v7.vsdx。联合代价矩阵的样本来自 artwork/Fig2-1-Matching.csv。16 个组合按绕行估值从高到低由浅至深着色，标出独立选择与联合选择两组结果，完整数值见图 4.1。图 2.1(b) 的曲面展示查询原理，具体采样数据示例见图 3.1。

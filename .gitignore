@@ -1,0 +1,17 @@
+/main.pdf
+/main.aux
+/main.bbl
+/main.blg
+/main.log
+/main.nlo
+/main.out
+/main.toc
+/VLSI-Course-Paper-*-LaTeX.zip
+/build/
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.xdv
+~$*
+Thumbs.db
+.DS_Store

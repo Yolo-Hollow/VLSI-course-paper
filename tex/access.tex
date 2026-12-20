@@ -1,0 +1,31 @@
+\REQUIRE $G$, $b$, $\tau\in\{\mathrm{src},\mathrm{dst}\}$, $\mathcal E$, $\mathcal A=\{(a,\rho_a)\}$
+\ENSURE $\{\mathcal R_e,p_e,(M^1_{e\ell},M^2_{e\ell},\theta_{e\ell})_{\ell=1}^4\}_{e\in\mathcal E^+}$
+\STATE $G_b\gets G\setminus\{z\in E_{\rm cut}:y(z)\notin b\}$
+\STATE 若 $\tau=\mathrm{src}$，令 $G'\gets G_b^\top$，否则令 $G'\gets G_b$
+\STATE $c_e(u)\gets+\infty,\quad n_e(u)\gets0\quad\forall e,u$
+\FOR{$(a,\rho_a)\in\mathcal A$}
+  \STATE $(d_a,\pi_a)\gets\operatorname{Dijkstra}(G',a)$
+  \FOR{$e\in\mathcal E$ 且 $d_a(e)<+\infty$}
+    \STATE $u\gets\operatorname{Trace}(\pi_a,e,b)$
+    \IF{$u\ne\bot$}
+      \STATE $c_e(u)\gets\min\{c_e(u),d_a(e)-d_a(u)\}$
+      \STATE $n_e(u)\gets n_e(u)+\rho_a$
+    \ENDIF
+  \ENDFOR
+\ENDFOR
+\STATE $\mathcal E^+\gets\{e\in\mathcal E:\exists u,\ n_e(u)>0\}$
+\FOR{$e\in\mathcal E^+$}
+  \STATE $P_e\gets\operatorname{Top}_{32}(\{u:n_e(u)>0\},n_e)$
+  \STATE $p_e\gets P_e[1],\quad r\gets\min\{12,|P_e|\}$
+  \FOR{$\ell=1,\ldots,4$}
+    \STATE $S_0\gets\varnothing$
+    \FOR{$k=1,\ldots,r$}
+      \STATE $u_k\gets\arg\min_{u\in P_e\setminus S_{k-1}}J_\ell(S_{k-1}\cup\{u\})$
+      \STATE $S_k\gets S_{k-1}\cup\{u_k\}$
+    \ENDFOR
+    \STATE $M^2_{e\ell}\gets S_{\min\{4,r\}}$
+    \STATE $(M^1_{e\ell},\theta_{e\ell})\gets\operatorname{Fit}_{e\ell}(S_0,\ldots,S_r)$
+  \ENDFOR
+  \STATE $U_e\gets\{p_e\}\cup\bigcup_{\ell=1}^4(M^1_{e\ell}\cup M^2_{e\ell})$
+  \STATE $\mathcal R_e\gets\{(u,c_e(u)):u\in U_e\}$
+\ENDFOR

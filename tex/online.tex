@@ -1,0 +1,35 @@
+\REQUIRE $(s,t)$, $F$, $\mathcal L$, $\mathcal R$, $M^1$, $M^2$, $p$, $\theta$
+\ENSURE $\widehat D(s,t)$（ps）
+\STATE \textbf{若} $s=t$ \textbf{则返回} $0$
+\IF{$\max\{|x_s-x_t|,|y_s-y_t|\}\le8$}
+  \STATE $L\gets\operatorname{Local}(\mathcal L,s,t)$
+  \STATE \textbf{若} $L\ne\bot$ \textbf{则返回} $L$
+  \STATE $D_{\rm base}\gets\operatorname{Coarse}(s,t)$
+  \STATE \textbf{若} $\operatorname{Cert}(s,t)$ \textbf{则返回} $D_{\rm base}$
+  \RETURN $\max\{D_{\rm base},D_{\rm in},D_{\rm out}\}$
+\ENDIF
+\STATE $(s',f)\gets\operatorname{Land}(s),\quad q\gets(s',t)$
+\STATE $(D_0,O_0,\chi,\rho,\beta)\gets\operatorname{Primary}(q,F)$
+\STATE \textbf{若} $\neg\chi$ \textbf{则返回} $f+O_0$
+\STATE $T_0\gets F(\Delta x_c,\Delta y)+\Gamma(s',t)+292+21e_c+C_c$
+\STATE \textbf{若} $\neg\rho$ \textbf{则返回} $f+\min\{O_0,T_0\}$
+\STATE $m\gets O_0-T_0$
+\STATE \textbf{若} $\beta\land m>48$ \textbf{则返回} $f+T_0$
+\STATE $T\gets T_0+\mathbf 1_{\neg(\beta\land m>40)}\,\delta_T(q,m)$
+\STATE \textbf{若} $T\le D_0-2$ \textbf{则返回} $f+T$
+\STATE $\mathcal B\gets\operatorname{Covered}(q)$
+\STATE \textbf{若} $\mathcal B=\varnothing$ \textbf{则返回} $f+D_{\rm fallback}$
+\FOR{$b\in\mathcal B$}
+  \IF{$|\{z\in\{s',t\}:y_z\notin b\}|=1$}
+    \STATE $(v,\alpha,\eta)\gets\operatorname{Single}(q,b)$
+    \STATE $W_b\gets D_0+\lfloor\alpha(v-D_0)+0.5\rfloor+\eta$
+  \ELSE
+    \STATE $(\mathcal G_b,\mathcal H_b,\epsilon_s,\epsilon_t,\delta_s,\delta_t)\gets\operatorname{Select}(q,b)$
+    \IF{$\max\{\epsilon_s,\epsilon_t\}\le10\land|\delta_s-\delta_t|\le20$}
+       \STATE $W_b\gets D_0+E_b+\lfloor(\delta_s+\delta_t+1)/2\rfloor$
+    \ELSE
+       \STATE $W_b\gets\displaystyle\min_{\substack{g\in\mathcal G_b\\h\in\mathcal H_b}}\{A(s',g)+\widehat M(g,h)+B(h,t)\}$
+    \ENDIF
+  \ENDIF
+\ENDFOR
+\RETURN $f+\min\{T,\max\{D_0-2,\min_{b\in\mathcal B}W_b\}\}$
