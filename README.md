@@ -18,8 +18,8 @@ xelatex main.tex
 ~~~
 
 - tex/abstract.tex 为中英文摘要。tex/01.tex 至 tex/07.tex 为七章正文。
-- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab3.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
-- figure/fig1.pdf 至 figure/fig12.pdf 为中文矢量图，references.bib 含 17 条参考文献。
+- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab4.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
+- figure/fig1.pdf 至 figure/fig12.pdf 为中文矢量图，references.bib 含 18 条参考文献。
 - 图表数据和算法取自已有 FPGA 项目与英文初稿，中文排版不需要运行估算程序。
 
 本稿保留了工具使用说明。个人信息、课程格式及披露要求可在提交前按实际情况核对。
@@ -51,3 +51,7 @@ xelatex main.tex
 在 Python 3 环境中安装 Matplotlib 和 NumPy，运行 python artwork/experiment/plots.py 可根据同目录中的 CSV 数据生成图 6.1 至图 6.7。默认使用 Windows 的 Times New Roman 和宋体，可用 PAPER_FONTS 指定字体目录。scan.cpp 为规则图扫描的源程序，依赖原估算器工程的 C++20 图搜索头文件。scan.csv 记录竖直位移 29 格、水平位移 1 至 119 格的结果，图 6.3 展示 44 至 64 格。
 
 完整精度指标见 artwork/experiment/overall.csv，覆盖四组查询和三个块 Gap 邻域子集。regular.csv 保存插值对照结果。tails.csv 保存超过 50 ps 和 100 ps 的低估与高估数，后者包含在前者中。
+
+## 本地综合评分
+
+表 6.4 的核算数据见 artwork/experiment/local_scores.csv。greedy 和 pruned 分别表示贪心匹配（4）和剪枝匹配（32）。public 为官方公开的 100 万条请求，仅列全量准确性分。fresh、stress25 和 independent 对应普通、压力与独立负载，分别使用原评测记录配套的带标签样本估计准确性分。普通和压力场景使用的分层样本与图 6.1 中的混合集、压力集分别生成。时间分和一致性分使用同一配置同一负载的五轮十亿条记录。higher_published_scores 为技术验收表中分数高于该本地折算值的队伍数。
