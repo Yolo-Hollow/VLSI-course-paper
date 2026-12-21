@@ -18,8 +18,8 @@ xelatex main.tex
 ~~~
 
 - tex/abstract.tex 为中英文摘要。tex/01.tex 至 tex/07.tex 为七章正文。
-- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab7.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
-- figure/fig1.pdf 至 figure/fig8.pdf 为中文矢量图，references.bib 含 17 条参考文献。
+- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab6.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
+- figure/fig1.pdf 至 figure/fig10.pdf 为中文矢量图，references.bib 含 17 条参考文献。
 - 图表数据和算法取自已有 FPGA 项目与英文初稿，中文排版不需要运行估算程序。
 
 本稿保留了工具使用说明。个人信息、课程格式及披露要求可在提交前按实际情况核对。
@@ -45,3 +45,7 @@ xelatex main.tex
 ## 图 2.1
 
 正文使用 figure/fig2.pdf。可在 Visio 中编辑 artwork/Fig2-1-Framework-v7.vsdx。联合代价矩阵的样本来自 artwork/Fig2-1-Matching.csv。16 个组合按绕行估值从高到低由浅至深着色，标出独立选择与联合选择两组结果，完整数值见图 4.1。图 2.1(b) 的曲面展示查询原理，具体采样数据示例见图 3.1。
+
+## 第六章统计图
+
+在 Python 3 环境中安装 Matplotlib 和 NumPy，运行 python artwork/experiment/plots.py 可根据同目录中的 CSV 数据生成图 6.1 至图 6.5。默认使用 Windows 的 Times New Roman 和宋体，可用 PAPER_FONTS 指定字体目录。scan.cpp 为规则图扫描的源程序，依赖原估算器工程的 C++20 图搜索头文件。scan.csv 记录竖直位移 29 格、水平位移 1 至 119 格的结果，图 6.2 展示 44 至 64 格。

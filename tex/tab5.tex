@@ -1,11 +1,9 @@
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
- & \multicolumn{2}{c}{$|e_i|>50$ ps} & \multicolumn{2}{c}{$|e_i|>100$ ps}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-配置 & 低估 & 高估 & 低估 & 高估 \\
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+负载 & 配置 & CPU 时间 (s) & 实际耗时 (s) & 吞吐率 & 峰值 RSS (GB) \\
 \midrule
-无匹配版 & 5,335 & 1,204 & 1,009 & 129\\
-精简匹配版& 2,725 & 1,205 & 479 & 119\\
-扩展匹配版& 2,568 & 679 & 458 & 91\\
-\bottomrule
-\end{tabular*}
+普通 &精简匹配版& 99.67 $\pm$ 1.01 & 520.13 & 1.923 & 1.868 \\
+ &扩展匹配版& 101.55 $\pm$ 0.79 & 524.26 & 1.907 & 1.951 \\
+压力 &精简匹配版& 142.04 $\pm$ 1.39 & 526.17 & 1.901 & 1.868 \\
+ &扩展匹配版& 171.11 $\pm$ 1.25 & 583.92 & 1.713 & 1.951 \\
+独立 &精简匹配版& 147.87 $\pm$ 3.15 & 537.71 & 1.860 & 1.868 \\
+\bottomrule\end{tabular*}
