@@ -1,0 +1,9 @@
+set,method,n,mae,p99
+common_holdout_uniform_graph,ordinary_matched_bilinear,1043328,29.255372231934732,100.0
+common_holdout_uniform_graph,ordinary_uniform_bilinear,1043328,26.185213087351244,89.0
+common_holdout_uniform_graph,residue_bilinear,1043328,0.9053758741258742,14.0
+common_holdout_uniform_graph,release_dictionary,1043328,0.6392543859649122,8.0
+same_side_primary_only,ordinary_matched_bilinear,12918,22.274191051246323,101.0
+same_side_primary_only,ordinary_uniform_bilinear,12918,23.25452856479331,88.0
+same_side_primary_only,residue_bilinear,12918,1.55829075708314,27.0
+same_side_primary_only,release_dictionary,12918,1.3580275584455799,24.829999999999927
