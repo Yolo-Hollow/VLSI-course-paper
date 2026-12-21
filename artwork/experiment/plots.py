@@ -28,7 +28,7 @@ GREEN, VIOLET, CYAN = '#c7daa3', '#c9bfdc', '#85c8d8'
 OLIVE, PURPLE, BLUE = '#536e22', '#6b4f91', '#006987'
 ACCENT, BLACK, GRID = '#1766a2', '#121619', '#d1d5d8'
 COLORS = [GREEN, VIOLET, CYAN]
-CONFIGS = ['无匹配版', '精简匹配版', '扩展匹配版']
+CONFIGS = ['几何估算', '贪心匹配（4）', '剪枝匹配（32）']
 METHODS = ['fallback', 'g4', 'e32']
 SETS = ['fresh', 'stress25', 'independent_stress25']
 small = FontProperties(fname=cn.get_file(),size=8.4)
@@ -61,8 +61,7 @@ def ecdf():
     data=read('ecdf')
     f,axs=panels(['(a) 压力集全部查询','(b) 块 Gap 邻域'],2.13)
     f.subplots_adjust(wspace=.12,left=.10,bottom=.29,top=.84)
-    styles=[('fallback','无匹配版',OLIVE,'--','s'),('g4','精简匹配版',PURPLE,'-','o'),
-            ('e32','扩展匹配版',BLUE,'-.','^')]
+    styles=list(zip(METHODS,CONFIGS,[OLIVE,PURPLE,BLUE],['--','-','-.'],['s','o','^']))
     legend(f,[line(*v[1:]) for v in styles],3)
     for a,layer in zip(axs,['all','block']):
         a.set(xlim=(0,60),ylim=(60,101),xticks=np.arange(0,61,10),yticks=[60,70,80,90,100])
@@ -179,7 +178,7 @@ def matching():
     a.set_ylabel('MAE (ps)',labelpad=2)
     a.set_xlabel('(a) 块 Gap 邻域',fontproperties=cn)
     a.legend(handles=patches(),loc='lower center',bbox_to_anchor=(.5,1.015),ncol=3,
-             columnspacing=.8,handlelength=1.15,prop=small)
+             columnspacing=.46,handlelength=.92,handletextpad=.28,prop=small)
     # Percent reduction is labeled independently from the left vertical scale.
     gain=(1-v[:,1]/v[:,0])*100
     for x,y in enumerate(gain):
@@ -256,7 +255,7 @@ def selection():
 def tails():
     data=read('tails')
     f,a=plt.subplots(figsize=(5.8,1.95))
-    f.subplots_adjust(left=.138,right=.97,top=.79,bottom=.24)
+    f.subplots_adjust(left=.185,right=.97,top=.79,bottom=.24)
     a.set(xlim=(-6100,2150),ylim=(-.55,2.55))
     a.set_yticks([2,1,0],CONFIGS,fontproperties=cn)
     a.set_xticks(np.arange(-6000,2001,1000),[f'{abs(n):,}' for n in range(-6000,2001,1000)])

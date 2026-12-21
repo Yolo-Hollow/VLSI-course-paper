@@ -3,7 +3,7 @@
 
 本文将规则区域的传播代价与块 Gap 附近的路径选择分开建模。给定端口对与方向象限，将水平、竖直位移分别除以对应的长线跨度，用余数选择延时曲面，用商确定曲面上的查询位置。对短程连接，利用局部路径表和两端的内部走线通道（Arc）检查修正估值。对分处块 Gap 两侧的连接，先比较直穿和绕行的几何代价，再按需对入口和出口进行联合匹配。候选状态由受约束最短路径提取。中段复用规则延时曲面，从而兼顾两端接入代价与互联线间的接续条件。
 
-在赛题给定的 Pango FPGA SRB 互联阵列上，三组测试数据共包含 344\,064 个不同的有序引脚对。三组数据的平均绝对误差介于 2.38 与 3.37~ps 之间。与关闭接入路径分支的同一估算器相比，启用该分支后，三个块 Gap 邻域子集的平均绝对误差分别下降 43.2\%、52.4\% 和 47.5\%。全部测试样本中，只有 6.00\% 显式扫描了接入候选。在另行构造的十亿对延时估算请求中，位于块 Gap 邻域且两端分处其两侧的请求占 25\%。计入模型初始化与文件读写后，单线程实现每秒处理约 190 万条查询。
+在赛题给定的 Pango FPGA SRB 互联阵列上，三组测试数据共包含 344\,064 个不同的有序引脚对。主配置“\mbox{贪心匹配（4）}”在双端匹配时通过贪心筛选为每侧选取至多 4 个候选。三组数据上的平均绝对误差为 2.38 至 3.37~ps。与基于几何代价的绕行估算（简称“几何估算”）相比，\mbox{贪心匹配（4）}在三个块 Gap 邻域子集上的平均绝对误差分别下降 43.2\%、52.4\% 和 47.5\%。全部测试样本中，只有 6.00\% 显式扫描了接入候选。在另行构造的十亿对延时估算请求中，位于块 Gap 邻域且两端分处其两侧的请求占 25\%。计入模型初始化与文件读写后，单线程实现每秒处理约 190 万条查询。
 
 实验表明，保留少量物理接入状态有助于降低块 Gap 附近的估算误差。上述结果针对固定边权和孤立连接，尚未计入多线网竞争引起的绕行，也不能直接推断布局布线后的关键路径延时。
 \end{abstract}
@@ -15,7 +15,7 @@ Moving both pins of a connection on a field-programmable gate array (FPGA) can c
 
 For a given port pair and quadrant, the estimator divides each displacement component by the corresponding long-wire span. The remainders select a delay surface and the quotients locate the query on it. A local path table and endpoint checks handle short connections. Near a Gap Block, the estimator compares a direct crossing with detours through adjacent open bands. It jointly selects entrance and exit wires from constrained shortest paths to account for their effect on the intervening route. The same regular surfaces estimate the middle segment of each detour.
 
-On three sets totaling 344\,064 distinct pin pairs on the Pango FPGA routing array, mean absolute error ranges from 2.38 to 3.37~ps. Enabling access-path evaluation reduces this error by 43.2\%, 52.4\%, and 47.5\% on the three subsets near Gap Blocks relative to the same estimator with that branch disabled. Explicit scans occur on 6.00\% of the labeled queries. On a separate billion-query workload with 25\% of requests spanning the region near Gap Blocks, the single-threaded implementation processes 1.90 million queries per second including model initialization and file input and output.
+Greedy Matching (4) selects up to four candidates per side for two-ended matching. On three sets totaling 344\,064 distinct pin pairs on the Pango FPGA routing array, its mean absolute error ranges from 2.38 to 3.37~ps. Compared with the Geometric Estimation baseline, Greedy Matching (4) reduces this error by 43.2\%, 52.4\%, and 47.5\% on the three subsets near Gap Blocks. Explicit scans occur on 6.00\% of the labeled queries. On a separate billion-query workload with 25\% of requests spanning the region near Gap Blocks, the single-threaded implementation processes 1.90 million queries per second including model initialization and file input and output.
 
 The results characterize minimum delay on the given fabric. Predicting critical-path delay after routing would also require accounting for resource contention among nets.
 \end{englishabstract}
