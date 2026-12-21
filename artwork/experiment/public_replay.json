@@ -1,0 +1,64 @@
+{
+  "config": "greedy",
+  "dataset": "public_replay",
+  "seed": 80217031,
+  "labeled_rows": 1000000,
+  "rows_per_run": 1000000000,
+  "accuracy": 99.39540145402519,
+  "cpu_seconds": 91.298,
+  "time_score": 94.92788888888889,
+  "consistency": 100,
+  "local_score": 98.75550449655348,
+  "executable_sha256": "f34d0f10cf59e9da3f44e0c0905a5519e20d8553234c8e744b4aeb6a9f3d060b",
+  "truth_sha256": "2d3350b1aed4b7489fbd2fc361b2d680a422db218159a07938782ed850b4c19f",
+  "frequency_sha256": "d7d4579b3bf9a310cd58da90cddadefd180c663b6e24488e9aeb931110649846",
+  "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d",
+  "input_sha256": "12d710ce478bcbfd527c129cedac1447a12a70edcaa147c30c310bbb34edf350",
+  "rounds": [
+    {
+      "round": 1,
+      "user_seconds": 84.06,
+      "kernel_seconds": 4.02,
+      "cpu_seconds": 88.08,
+      "wall_seconds": 532.52,
+      "peak_rss_bytes": 1867980800,
+      "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d"
+    },
+    {
+      "round": 2,
+      "user_seconds": 87.42,
+      "kernel_seconds": 4.51,
+      "cpu_seconds": 91.93,
+      "wall_seconds": 602.42,
+      "peak_rss_bytes": 1867825152,
+      "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d"
+    },
+    {
+      "round": 3,
+      "user_seconds": 85.82,
+      "kernel_seconds": 4.27,
+      "cpu_seconds": 90.08999999999999,
+      "wall_seconds": 594.28,
+      "peak_rss_bytes": 1867902976,
+      "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d"
+    },
+    {
+      "round": 4,
+      "user_seconds": 88.48,
+      "kernel_seconds": 4.65,
+      "cpu_seconds": 93.13000000000001,
+      "wall_seconds": 594.79,
+      "peak_rss_bytes": 1867644928,
+      "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d"
+    },
+    {
+      "round": 5,
+      "user_seconds": 88.75,
+      "kernel_seconds": 4.51,
+      "cpu_seconds": 93.26,
+      "wall_seconds": 595.5,
+      "peak_rss_bytes": 1867837440,
+      "output_sha256": "fda9be2aea9d52c9bc2ab20ae043d422be9c52661afc71379ad20ea4081d3e9d"
+    }
+  ]
+}
