@@ -1,0 +1,82 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[UTF8,scheme=plain,fontset=windows]{ctex}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{teal}{HTML}{007D83}
+\definecolor{ink}{HTML}{152025}
+\definecolor{violet}{HTML}{EFEDF8}
+\definecolor{rose}{HTML}{F7ECF1}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=-1mm,font=\fontsize{10.2}{12}\selectfont,text=ink,
+  edge/.style={draw=ink,line width=.85pt},
+  flow/.style={edge,-{Stealth[length=1.85mm,width=1.55mm]}},
+  panel/.style={edge,rounded corners=1.8mm,fill=white},
+  band/.style={edge,dash pattern=on 1.7mm off .85mm,rounded corners=1.45mm},
+  task/.style={draw=ink,fill=teal,text=white,font=\sffamily\bfseries,
+    rounded corners=1.1mm,line width=.8pt,minimum height=7.4mm,align=center,inner sep=.95mm},
+  title/.style={font=\sffamily\bfseries\fontsize{9.6}{11}\selectfont},
+  smalltext/.style={font=\fontsize{8.7}{10}\selectfont,inner sep=.9pt}
+]
+% The comparison and output column sits immediately beside the query panel.
+\draw[panel] (0,15) rectangle (100,86.5);
+\draw[panel] (103,15) rectangle (138,86.5);
+\draw[band,fill=violet] (2.5,40) rectangle (97.5,53);
+\draw[band,fill=rose] (2.5,54.5) rectangle (97.5,84);
+\node[title,anchor=west] at (3.5,19.1){引脚间延时查询};
+\node[title,anchor=east] at (95,43.8){几何初估};
+\node[title,anchor=east] at (95,80.8){按需细化};
+\node[title] at (120.5,19.1){比较与输出};
+
+% Two document symbols share the input connector.
+\foreach \x/\entry in {7/源引脚与目标引脚,50/延时曲面与接入表}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[edge,fill=white] (0,0)--(38,0)--(38,8.9)
+      .. controls (28,7.2) and (12,12.5) .. (0,9.7)--cycle;
+    \node[title] at (19,4.9){\entry};
+  \end{scope}
+}
+\draw[edge] (26,9.9)--(26,12.6)--(69,12.6)--(69,9.9);
+\draw[flow] (33,12.6)--(33,24.2);
+
+% Short-query decision and the first early exit.
+\draw[edge,fill=teal] (33,24.2)--(54,30.2)--(33,36.2)--(12,30.2)--cycle;
+\node[title,white] at (33,30.2){短程查询？};
+\node[task,minimum width=35mm] (local) at (79.5,30.2){局部查表或端点修正};
+\draw[flow] (54,30.2)--node[smalltext,above]{是}(local.west);
+
+\node[task,minimum width=56mm,minimum height=10.4mm] (coarse) at (33,46.5){
+  查询规则延时曲面\\[-.45mm]
+  {\fontsize{8.8}{10.2}\selectfont 跨区时初估直穿与绕行代价}};
+\draw[flow] (33,36.2)--node[smalltext,right,pos=.34]{否}(coarse.north);
+
+% The matching branch is taken only when refinement is needed.
+\draw[edge,fill=teal] (33,55.3)--(58.6,61.6)--(33,67.9)--(7.4,61.6)--cycle;
+\node[title,align=center,white] at (33,61.6){
+  触发接入细化？\\[-.55mm]
+  {\fontsize{8.6}{9.9}\selectfont 按位置和代价差判断}};
+\draw[flow] (coarse.south)--(33,55.3);
+\node[task,minimum width=30mm] (accept) at (81,61.6){采用当前估值};
+\draw[flow] (58.6,61.6)--node[smalltext,above]{否}(accept.west);
+\node[task,minimum width=56mm,minimum height=10.1mm] (detail) at (33,77.1){
+  估算各开放带的绕行延时\\[-.45mm]
+  {\fontsize{8.8}{10.2}\selectfont 单端校准或双端匹配}};
+\draw[flow] (33,67.9)--node[smalltext,right]{是}(detail.north);
+
+% All return paths converge on the output inside the right-hand panel.
+\node[task,minimum width=28mm,minimum height=10.1mm] (compare) at (120.5,77.1){
+  比较直穿与绕行\\[-.45mm]{\fontsize{8.8}{10.2}\selectfont 取较小估值}};
+\draw[flow] (detail.east)--(compare.west);
+\begin{scope}[shift={(106.5,41.5)}]
+  \draw[edge,fill=white] (0,0)--(28,0)--(28,9.7)
+    .. controls (20.5,7.7) and (9,13.4) .. (0,10.8)--cycle;
+  \node[title] at (14,5.1){输出估算延时};
+\end{scope}
+\draw[flow] (local.east)--(120.5,30.2)--(120.5,41.5);
+\draw[edge] (accept.east)--(120.5,61.6);
+\draw[flow] (compare.north)--(120.5,51.7);
+\fill[ink] (120.5,61.6) circle[radius=.48mm];
+\end{tikzpicture}
+\end{document}
