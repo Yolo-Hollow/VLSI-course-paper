@@ -1,21 +1,21 @@
 \begin{abstract}{现场可编程门阵列；布线延时估算；余数索引；接入路径匹配；最短路径}
-现场可编程门阵列（FPGA）的布局器需要在详细布线前快速估算引脚间的最短路径延时。当两端分处块 Gap（Gap Block）两侧时，信号可以付出额外延时直接穿越，也可以经相邻的开放带绕行。平移两端就可能改变哪条路径更快，仅按端口和相对位移查表难以识别这种变化。
+现场可编程门阵列（FPGA）的布局器需要在详细布线前快速估算引脚间的最短路径延时。对于允许穿越的块 Gap（Gap Block），信号可以承担附加延时直接穿越，也可以经相邻的开放带绕行。即使端口类型与相对位移保持不变，引脚平移仍可能引起最优路径切换，仅按端口和位移查表难以区分这类连接。
 
-本文用余数索引复用规则区域的传播延时，用接入路径匹配估算绕行代价。将两轴位移分别除以相应的长线跨度，按余数选择延时曲面，以商确定插值位置。对需要细化的跨区连接，联合选择进出开放带的互联线，并复用同一组曲面估算中段延时，比较直穿与绕行的全程代价。
+本文提出一种基于余数索引与接入路径匹配的延时估算方法。将两轴位移分别除以相应的长线跨度，用余数选择延时曲面，以商确定插值位置。对于可能发生路径切换的跨区连接，从受约束最短路径中提取入口和出口，复用规则延时曲面估算两者之间的传播延时。通过联合比较两端接入与中段传播的总代价，确定各开放带的绕行估值，再与直穿估值比较。
 
-在 Pango FPGA 阵列上，三组分层测试集共含 344\,064 个有序引脚对。主配置“贪心匹配（4）”的平均绝对误差为 2.38 至 3.37~ps。与仅按几何代价估算绕行延时的基线相比，三个块 Gap 邻域子集的平均绝对误差降低了 43.2\% 至 52.4\%。在另行构造的十亿次查询压力负载上，计入初始化和文件读写后，单线程吞吐率约为每秒 190 万条请求。
+在 Pango FPGA 阵列上，三组分层测试集共含 344\,064 个有序引脚对，所提方法的平均绝对误差为 2.38 至 3.37~ps。相对于按几何代价估算绕行延时的基线，三个块 Gap 邻域子集的平均绝对误差降低了 43.2\% 至 52.4\%。在另行构造的十亿次查询压力负载上，计入初始化和文件读写后，单线程吞吐率约为每秒 190 万条请求。
 
-实验表明，在固定边权的单连接模型下，保留少量接入状态即可改善块 Gap 邻域的估算精度。多线网竞争对实际布线延时的影响仍需在具体设计中评估。
+实验表明，在固定边权的单连接模型下，保留少量边界状态并按需比较候选路径，可以兼顾不规则区域的估算精度和大规模查询的效率。
 \end{abstract}
 \clearpage
 \begin{englishabstract}{Field-programmable gate arrays, routing delay estimation, residue indexing, access-path matching, shortest paths}
 \begin{center}\bfseries\sihao Minimum Pin-to-Pin Delay Estimation in FPGAs Using\\ Residue Indexing and Access-Path Matching\end{center}
 
-Placement on a field-programmable gate array (FPGA) requires fast estimates of minimum pin-to-pin delay before detailed routing. A signal may incur extra delay crossing a Gap Block or take a detour through a nearby open band. Moving both pins can change which route is faster even when their port types and relative displacement stay the same. A lookup table indexed by these features alone cannot capture the change.
+Placement on a field-programmable gate array (FPGA) requires fast estimates of minimum pin-to-pin delay before detailed routing. A signal can cross a Gap Block at an additional cost or take a detour through a neighboring open band. Moving both pins can change which route is faster even when the port types and relative displacement remain the same. A table indexed by these features alone cannot distinguish the two cases.
 
-We use residue indexing to share delay estimates across regular regions and access-path matching to evaluate detours. Dividing each displacement component by the corresponding long-wire span yields two remainders that select a delay surface and two quotients that locate the interpolation point. For connections that require refinement, the estimator jointly selects the wires entering and leaving an open band. It reuses the same surfaces for the intervening segment and compares the total detour delay with the direct crossing delay.
+We combine residue indexing with access-path matching. Dividing each displacement component by the corresponding long-wire span yields remainders that select a delay surface and quotients that locate the interpolation point. For connections that require closer evaluation, we extract entry and exit states from constrained shortest paths. The same surfaces estimate the delay between these states. We select the pair that minimizes the sum of both access delays and the intervening delay, then compare the resulting detour with the direct crossing.
 
-Across three stratified test sets comprising 344\,064 ordered pin pairs on a Pango FPGA, Greedy Matching (4) achieves mean absolute errors of 2.38 to 3.37~ps. On the three subsets near Gap Blocks, it reduces mean absolute error by 43.2\% to 52.4\% relative to a geometric model of detour delay. On a separate stress workload of one billion queries, the single-threaded implementation processes 1.90 million queries per second, including initialization and file input and output.
+On three stratified test sets comprising 344\,064 ordered pin pairs on a Pango FPGA, mean absolute error ranges from 2.38 to 3.37~ps. On the three subsets near Gap Blocks, the method reduces mean absolute error by 43.2\% to 52.4\% relative to a geometric model of detour delay. On a separate stress workload of one billion queries, the single-threaded implementation processes 1.90 million queries per second, including initialization and file input and output.
 
-A small set of access states improves estimates near Gap Blocks for isolated connections with fixed edge delays. Assessing the effect of resource contention on routed delay requires experiments on complete designs.
+For isolated connections with fixed edge delays, selective comparison of a small set of boundary states improves accuracy near irregular regions while sustaining high query throughput.
 \end{englishabstract}

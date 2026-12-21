@@ -1,35 +1,23 @@
-\REQUIRE $(s,t)$, $F$, $\mathcal L$, $\mathcal R$, $M^1$, $M^2$, $p$, $\theta$
-\ENSURE $\widehat D(s,t)$（ps）
-\STATE \textbf{若} $s=t$ \textbf{则返回} $0$
-\IF{$\max\{|x_s-x_t|,|y_s-y_t|\}\le8$}
-  \STATE $L\gets\operatorname{Local}(\mathcal L,s,t)$
-  \STATE \textbf{若} $L\ne\bot$ \textbf{则返回} $L$
-  \STATE $D_{\rm base}\gets\operatorname{Coarse}(s,t)$
-  \STATE \textbf{若} $\operatorname{Cert}(s,t)$ \textbf{则返回} $D_{\rm base}$
-  \RETURN $\max\{D_{\rm base},D_{\rm in},D_{\rm out}\}$
-\ENDIF
-\STATE $(s',f)\gets\operatorname{Land}(s),\quad q\gets(s',t)$
-\STATE $(D_0,O_0,\chi,\rho,\beta)\gets\operatorname{Primary}(q,F)$
-\STATE \textbf{若} $\neg\chi$ \textbf{则返回} $f+O_0$
-\STATE $T_0\gets F(\Delta x_c,\Delta y)+\Gamma(s',t)+292+21e_c+C_c$
-\STATE \textbf{若} $\neg\rho$ \textbf{则返回} $f+\min\{O_0,T_0\}$
-\STATE $m\gets O_0-T_0$
-\STATE \textbf{若} $\beta\land m>48$ \textbf{则返回} $f+T_0$
-\STATE $T\gets T_0+\mathbf 1_{\neg(\beta\land m>40)}\,\delta_T(q,m)$
-\STATE \textbf{若} $T\le D_0-2$ \textbf{则返回} $f+T$
-\STATE $\mathcal B\gets\operatorname{Covered}(q)$
-\STATE \textbf{若} $\mathcal B=\varnothing$ \textbf{则返回} $f+D_{\rm fallback}$
+\REQUIRE 有序引脚对 $(s,t)$，局部路径表、规则延时曲面及接入状态
+\ENSURE 估算延时 $\widehat D(s,t)$
+\STATE 若 $s=t$，返回 $0$
+\STATE 若两轴原始位移均不超过 8 格，返回局部估值或端点修正结果
+\STATE 确定首跳落点 $s'$ 和延时 $f$，计算基准延时 $D_0$
+\STATE 若两端未分处中央条带两侧，返回 $f$ 与位置修正后基准延时之和
+\STATE 计算 $O_0$，按几何位置判断是否需要细化
+\STATE 若无需细化且式~\eqref{eq:cut} 右端非负，返回 $f+O_0$
+\STATE 计算 $T_0$，若无需细化，返回 $f+\min\{O_0,T_0\}$
+\STATE $m\gets O_0-T_0$，令 $\beta$ 表示两端同处一个阻塞带
+\STATE 若 $\beta$ 且 $m>48$~ps，返回 $f+T_0$
+\STATE 若 $\beta$ 且 $m>40$~ps，取 $T=T_0$，否则取 $T=T_0+\delta_T$
+\STATE 若 $T\leq D_0-2$~ps，返回 $f+T$
+\STATE 确定可用开放带集合 $\mathcal B$，若为空，返回 $f$ 与修正后的几何估值之和
 \FOR{$b\in\mathcal B$}
-  \IF{$|\{z\in\{s',t\}:y_z\notin b\}|=1$}
-    \STATE $(v,\alpha,\eta)\gets\operatorname{Single}(q,b)$
-    \STATE $W_b\gets D_0+\lfloor\alpha(v-D_0)+0.5\rfloor+\eta$
+  \IF{仅一端需要接入}
+    \STATE 按第~\ref{sec:calibrate} 节计算单端估值 $W_b$
   \ELSE
-    \STATE $(\mathcal G_b,\mathcal H_b,\epsilon_s,\epsilon_t,\delta_s,\delta_t)\gets\operatorname{Select}(q,b)$
-    \IF{$\max\{\epsilon_s,\epsilon_t\}\le10\land|\delta_s-\delta_t|\le20$}
-       \STATE $W_b\gets D_0+E_b+\lfloor(\delta_s+\delta_t+1)/2\rfloor$
-    \ELSE
-       \STATE $W_b\gets\displaystyle\min_{\substack{g\in\mathcal G_b\\h\in\mathcal H_b}}\{A(s',g)+\widehat M(g,h)+B(h,t)\}$
-    \ENDIF
+    \STATE 根据对端代表状态选取两侧候选集和修正参数
+    \STATE 若样本充足且满足式~\eqref{eq:agreement}，按式~\eqref{eq:fast} 求 $W_b$，否则按式~\eqref{eq:joint} 联合匹配
   \ENDIF
 \ENDFOR
-\RETURN $f+\min\{T,\max\{D_0-2,\min_{b\in\mathcal B}W_b\}\}$
+\RETURN 式~\eqref{eq:compare} 的比较结果
