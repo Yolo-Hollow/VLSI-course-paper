@@ -1,0 +1,118 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[UTF8,scheme=plain,fontset=windows]{ctex}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta}
+\definecolor{arc}{HTML}{087966}
+\definecolor{net}{HTML}{174D91}
+\definecolor{ink}{HTML}{172435}
+\definecolor{muted}{HTML}{46586D}
+\definecolor{gap}{HTML}{9A4520}
+\definecolor{rulecol}{HTML}{95A7B9}
+\definecolor{focus}{HTML}{47893D}
+\definecolor{tint}{HTML}{F1F8ED}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\fontsize{9.4}{11}\selectfont,
+  tile/.style={fill=blue!4,draw=rulecol,line width=.45pt,rounded corners=.45mm},
+  flow/.style={-{Stealth[length=2.2mm,width=1.7mm]},line width=1.1pt},
+  gapline/.style={draw=gap,densely dashed,line width=.85pt},
+  zoom/.style={draw=focus,line width=.88pt,rounded corners=1.5mm},
+  note/.style={fill=white,inner xsep=2pt,inner ysep=1pt},
+  small/.style={font=\fontsize{8.6}{10}\selectfont}]
+% SRB (68+i,47+j) has its centre at (i,j) in this coordinate system.
+\begin{scope}[x=5.5mm,y=6.4mm,shift={(6mm,10mm)}]
+\foreach \i in {0,...,25}{
+  \foreach \j in {0,...,5}{
+    \ifnum\i<8
+      \draw[tile] (\i-.405,\j-.40) rectangle ++(.81,.80);
+    \else\ifnum\i>21
+      \draw[tile] (\i-.405,\j-.40) rectangle ++(.81,.80);
+    \else\ifnum\j>2
+      \draw[tile] (\i-.405,\j-.40) rectangle ++(.81,.80);
+    \fi\fi\fi
+  }
+}
+\draw[fill=gap!12,draw=gap,line width=.65pt] (7.55,-.4) rectangle (21.45,2.4);
+\draw[gapline] (-.5,2.5)--(25.5,2.5);
+\draw[gapline] (1.5,-.45)--(1.5,5.55);
+\node[gap,anchor=south] at (1.65,5.53){列 Gap（$+78$ ps）};
+\node[gap,note,anchor=east] at (25.6,2.5){行 Gap（$+8$ ps）};
+\node[gap] at (14.5,.12){块 Gap（第 76 至 89 列）};
+% The upper link and its selected segment, y = 52.
+\draw[zoom,fill=tint,rounded corners=.7mm] (5.49,4.49) rectangle (10.51,5.51);
+\foreach \i in {6,...,10}{
+  \draw[tile] (\i-.405,4.6) rectangle ++(.81,.8);
+}
+\foreach \i in {6,10}{
+  \draw[tile,draw=arc,fill=arc!15,line width=.7pt] (\i-.405,4.60) rectangle ++(.81,.8);
+}
+\draw[net,flow] (6.28,5)--(9.72,5);
+\draw[arc,line width=1.2pt] (5.75,4.8)--(6.28,5) (9.72,5)--(10.25,4.8);
+\foreach \x/\y in {5.75/4.8,6.28/5,9.72/5,10.25/4.8}{\fill[arc] (\x,\y) circle[radius=.53mm];}
+\coordinate (leftCorner) at (5.49,5.51);
+\coordinate (rightCorner) at (10.51,5.51);
+% A vertical Net and a horizontal Net cross a Gap Line.
+\draw[net,flow] (2,1)--(2,5);
+\fill[net] (2,1) circle[radius=.64mm];
+\node[net,note,anchor=west] at (2.16,3.65){北向 4 格};
+\draw[net,flow] (0,0)--(4,0);
+\fill[net] (0,0) circle[radius=.64mm];
+% An eastward Net on row 48 skips the columns occupied by the block.
+\draw[net,flow] (6,1)--(24,1);
+\fill[net] (6,1) circle[radius=.7mm];
+\filldraw[draw=gap,fill=white,line width=.85pt] (10,1) circle[radius=.9mm];
+\node[gap] at (12,1.75){水平穿越 $+292$ ps};
+\node[net,note] at (23.6,1.72){实际落点};
+% A one-step southward Net from (85,50) has no valid landing site.
+\fill[net] (17,3) circle[radius=.65mm];
+\draw[net,flow,dashed] (17,3)--(17,2.13);
+\draw[gap,line width=1pt] (16.82,1.78)--(17.18,2.10) (16.82,2.10)--(17.18,1.78);
+\node[gap,anchor=west,inner sep=2pt] at (17.24,1.88){断开};
+\foreach \i/\col in {0/68,1/69,2/70,4/72,6/74,7/75,8/76,10/78,17/85,21/89,22/90,24/92,25/93}{
+  \node[below,inner sep=1.4pt,text=muted] at (\i,-.55){\col};
+}
+\foreach \j/\row in {0/47,1/48,2/49,3/50,4/51,5/52}{
+  \node[left,inner sep=1.5pt,text=muted] at (-.46,\j){\row};
+}
+\node[muted,anchor=west,inner sep=1pt] at (25.55,-.85){$x$};
+\node[muted,anchor=south,inner sep=1pt] at (-.86,5.45){$y$};
+\end{scope}
+% A single magnifier tied to the two corners of the selected row.
+\fill[focus!6] (leftCorner)--(rightCorner)--(145,60)--(12,60)--cycle;
+\draw[focus,dashed,line width=.72pt] (leftCorner)--(12,60) (rightCorner)--(145,60);
+\draw[zoom,fill=tint] (2,60) rectangle (147,102);
+\foreach \offset/\col/\inport/\outport/\inrole/\outrole/\delay in {
+  5/74/A\_BY/ZQE[1]/逻辑输入/互联输出/90,
+  97/78/IQE[1]/A\_A4/互联输入/逻辑输出/75}{
+  \begin{scope}[shift={(\offset,0)}]
+    \draw[draw=arc,fill=white,rounded corners=1.2mm,line width=.7pt] (0,63) rectangle (47,99);
+    \fill[arc!12,rounded corners=.8mm] (.3,91) rectangle (46.7,98.7);
+    \node[font=\bfseries\fontsize{10}{12}\selectfont] at (23.5,95){SRB $(\col,52)$};
+    \node[font=\ttfamily] at (9.2,87.5){\inport};
+    \node[font=\ttfamily] at (37.8,87.5){\outport};
+    \node[muted,small] at (9.2,67.3){\inrole};
+    \node[muted,small] at (37.8,67.3){\outrole};
+    \draw[arc,flow] (9.2,78.4)--(36.8,78.4);
+    \node[arc] at (23.5,82){Arc};
+    \node[arc] at (23.5,74.3){\delay~ps};
+    \foreach \port in {9.2,37.8}{
+      \draw[muted!60,thin] (\port,85.2)--(\port,79.6) (\port,77.2)--(\port,69.8);
+      \filldraw[draw=arc,fill=white,line width=1pt] (\port,78.4) circle[radius=1mm];
+    }
+  \end{scope}
+}
+\draw[net,flow] (43.9,78.4)--(105.1,78.4);
+\node[net] at (74.5,82){Net（东向 4 格）};
+\node[net] at (74.5,74.3){0 ps};
+\node[muted,small] at (74.5,94.6){第 52 行局部放大};
+\node[muted,small] at (74.5,66.8){跨过第 75 至 77 列};
+% Legend
+\draw[tile] (1,-3) rectangle ++(4.2,4.2);
+\node[anchor=west] at (6,-.9){SRB 实例};
+\draw[arc,flow] (32,-.9)--(40,-.9);
+\node[anchor=west] at (41,-.9){Arc（块内转接）};
+\draw[net,flow] (76,-.9)--(84,-.9);
+\node[anchor=west] at (85,-.9){Net（块间连接）};
+\draw[gap,fill=white,line width=.85pt] (121,-.9) circle[radius=1mm];
+\node[anchor=west] at (122.5,-.9){标称落点};
+\end{tikzpicture}
+\end{document}

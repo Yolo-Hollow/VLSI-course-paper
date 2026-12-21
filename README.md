@@ -19,7 +19,7 @@ xelatex main.tex
 
 - tex/abstract.tex 为中英文摘要。tex/01.tex 至 tex/07.tex 为七章正文。
 - tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab4.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
-- figure/fig1.pdf 至 figure/fig12.pdf 为中文矢量图，references.bib 含 18 条参考文献。
+- figure/fig1.pdf 至 figure/fig13.pdf 为中文矢量图，references.bib 含 18 条参考文献。
 - 图表数据和算法取自已有 FPGA 项目与英文初稿，中文排版不需要运行估算程序。
 
 ## 论文配置与实验日志对照
@@ -40,9 +40,11 @@ xelatex main.tex
 
 正文使用 figure/fig1.pdf。Visio 源文件为 artwork/Fig1-1-Route-Choice-v2.vsdx，路径切换算例的数据见 artwork/Fig1-1-Crossover.csv。
 
-## 图 2.1
+## 第二章插图
 
-正文使用 figure/fig2.pdf。可在 Visio 中编辑 artwork/Fig2-1-Framework-v7.vsdx。联合代价矩阵的样本来自 artwork/Fig2-1-Matching.csv。16 个组合按绕行估值从高到低由浅至深着色，标出独立选择与联合选择两组结果，完整数值见图 4.1。图 2.1(b) 的曲面展示查询原理，具体采样数据示例见图 3.1。
+图 2.1 在同一阵列中展示 SRB 实例、行列 Gap 和块 Gap，局部放大第 52 行的 Arc 与 Net 连接。坐标、端口及延时取自赛题正式架构数据。矢量图为 figure/fig13.pdf，TikZ 源稿为 artwork/Fig2-1-SRB-Array.tex，可用 XeLaTeX 单独编译。
+
+框架图（图 2.2）使用 figure/fig2.pdf。可在 Visio 中编辑 artwork/Fig2-1-Framework-v7.vsdx。联合代价矩阵的样本来自 artwork/Fig2-1-Matching.csv。16 个组合按绕行估值从高到低由浅至深着色，标出独立选择与联合选择两组结果，完整数值见图 4.1。图 2.2(b) 的曲面展示查询原理，具体采样数据示例见图 3.1。
 
 ## 第六章统计图
 
