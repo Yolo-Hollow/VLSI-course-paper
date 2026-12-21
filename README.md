@@ -18,7 +18,7 @@ xelatex main.tex
 ~~~
 
 - tex/abstract.tex 为中英文摘要。tex/01.tex 至 tex/07.tex 为七章正文。
-- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab5.tex 为实验表格，第二章的端口表和第五章的六行算例表直接写在 tex/05.tex 中。
+- tex/access.tex 和 tex/online.tex 分别为离线提取与在线查询算法。tex/tab1.tex 至 tex/tab7.tex 为实验表格。第二章的端口表和第五章的六行算例表分别位于 tex/02.tex 和 tex/05.tex。
 - figure/fig1.pdf 至 figure/fig8.pdf 为中文矢量图，references.bib 含 17 条参考文献。
 - 图表数据和算法取自已有 FPGA 项目与英文初稿，中文排版不需要运行估算程序。
 

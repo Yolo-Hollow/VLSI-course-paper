@@ -1,0 +1,10 @@
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{规则图未采样点} & \multicolumn{2}{c}{完整图同侧子集}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+估算方法 & MAE & $P_{99}$ & MAE & $P_{99}$\\
+\midrule
+位移插值（同一采样点集） & 29.255 & 100 & 22.274 & 101\\
+位移插值（均匀网格） & 26.185 & 89 & 23.255 & 88\\
+余数索引与双线性插值 & 0.905 & 14 & 1.558 & 27\\
+余数索引与共享字典 & 0.639 & 8 & 1.358 & 24.83\\
+\bottomrule\end{tabular*}
