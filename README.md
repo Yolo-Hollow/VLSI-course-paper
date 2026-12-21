@@ -1,6 +1,6 @@
 # VLSI课程论文
 
-题目为《基于余数索引与接入路径匹配的 FPGA 引脚间最短路径延时估算》。该版本保留东南大学模板的 seuthesix.cls、seuthesix.cfg、seuthesix.bst 和校徽、校园底图，在 tex/cover.tex 中将封面与页眉调整为课程论文形式。原模板类文件中的其他封面选项没有调用。
+题目为《基于余数索引与接入路径匹配的 FPGA 布线延时估算》。该版本保留东南大学模板的 seuthesix.cls、seuthesix.cfg、seuthesix.bst 和校徽、校园底图，在 tex/cover.tex 中将封面与页眉调整为课程论文形式。原模板类文件中的其他封面选项没有调用。
 
 ## 补充个人信息
 
